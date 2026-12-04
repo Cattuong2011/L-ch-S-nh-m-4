@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bưu Điện Trung Tâm Sài Gòn — Di Sản Kiến Trúc Hơn 130 Năm</title>
+
+  <!-- Google Fonts: Playfair Display (Tiêu đề cổ điển) & Be Vietnam Pro (Nội dung tiếng Việt hiện đại) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Cấu hình Tailwind mở rộng bảng màu & font di sản -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            heritage: {
+              gold: '#D9A036',
+              goldLight: '#E8B84B',
+              goldPale: '#F5E6C4',
+              green: '#1F4E3D',
+              greenDark: '#143529',
+              cream: '#FAF6EE',
+              paper: '#F3EBDC',
+              bronze: '#2C241E',
+              bronzeLight: '#5C4D42',
+              airmailRed: '#B93B3B',
+              airmailBlue: '#274C77'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'heritage': '0 12px 32px -8px rgba(44, 36, 30, 0.12)',
+            'postcard': '0 20px 45px -12px rgba(44, 36, 30, 0.22)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Nền giấy cổ tinh tế */
+    body {
+      background-color: #FAF6EE;
+      color: #2C241E;
+      background-image: radial-gradient(rgba(217, 160, 54, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Viền bưu chính Airmail cổ điển */
+    .airmail-border {
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #B93B3B 0px,
+        #B93B3B 14px,
+        #FAF6EE 14px,
+        #FAF6EE 22px,
+        #274C77 22px,
+        #274C77 36px,
+        #FAF6EE 36px,
+        #FAF6EE 44px
+      );
+    }
+
+    /* Hiệu ứng răng cưa con tem */
+    .stamp-edge {
+      background: radial-gradient(transparent 0px, transparent 3px, #FAF6EE 3px, #FAF6EE);
+      background-size: 12px 12px;
+      background-position: -6px -6px;
+    }
+
+    /* Hiệu ứng Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng đóng dấu bưu điện */
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(2.4) rotate(-25deg);
+      }
+      55% {
+        opacity: 0.95;
+        transform: scale(0.92) rotate(-12deg);
+      }
+      75% {
+        transform: scale(1.04) rotate(-14deg);
+      }
+      100% {
+        opacity: 0.85;
+        transform: scale(1) rotate(-13deg);
+      }
+    }
+    .animate-stamp {
+      animation: stampSlam 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EBDC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9A036;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1F4E3D;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-heritage-gold/30 selection:text-heritage-bronze overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-heritage-cream/95 backdrop-blur-md border-b border-heritage-gold/25 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#tong-quan" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-heritage-green flex items-center justify-center text-heritage-goldLight shadow-sm group-hover:bg-heritage-greenDark transition-colors">
+            <!-- Biểu tượng Mái vòm & Con tem -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V11a7 7 0 0 1 14 0v10" />
+              <circle cx="12" cy="11" r="2.5" />
+              <path d="M12 8.5V11l1.5 1" />
+              <path d="M8 21v-4a4 4 0 0 1 8 0v4" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-lg sm:text-xl text-heritage-bronze leading-none tracking-tight">Bưu Điện Sài Gòn</span>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-heritage-green font-semibold mt-1">Di Sản Từ 1891</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-heritage-bronzeLight">
+          <a href="#tong-quan" class="hover:text-heritage-green transition-colors">Tổng quan</a>
+          <a href="#lich-su" class="hover:text-heritage-green transition-colors">Lịch sử</a>
+          <a href="#kien-truc" class="hover:text-heritage-green transition-colors">Kiến trúc</a>
+          <a href="#trai-nghiem" class="hover:text-heritage-green transition-colors">Trải nghiệm</a>
+          <a href="#viet-buu-thiep" class="hover:text-heritage-green transition-colors">Viết Bưu Thiếp</a>
+          <a href="#tham-quan" class="hover:text-heritage-green transition-colors">Tham quan</a>
+        </nav>
+
+        <!-- Nút CTA nhỏ + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#viet-buu-thiep" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-heritage-green text-heritage-cream text-sm font-medium hover:bg-heritage-greenDark transition-all shadow-sm">
+            <span>Gửi Bưu Thiếp</span>
+            <svg class="w-4 h-4 text-heritage-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl border border-heritage-gold/40 text-heritage-bronze hover:bg-heritage-paper transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-heritage-cream border-t border-heritage-gold/20 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#tong-quan" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Tổng quan</a>
+      <a href="#lich-su" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Lịch sử</a>
+      <a href="#kien-truc" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Kiến trúc</a>
+      <a href="#trai-nghiem" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Trải nghiệm</a>
+      <a href="#viet-buu-thiep" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Viết Bưu Thiếp</a>
+      <a href="#tham-quan" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-heritage-paper font-medium">Tham quan</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="tong-quan" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+    <!-- Họa tiết nền mờ -->
+    <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 rounded-full bg-heritage-gold/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-80 h-80 rounded-full bg-heritage-green/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Cột nội dung Hero -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heritage-goldPale/80 border border-heritage-gold/40 text-heritage-green text-xs font-semibold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-heritage-gold"></span>
+            Biểu Tượng Di Sản Quận 1
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-heritage-bronze leading-[1.12] tracking-tight">
+            Bưu Điện Trung Tâm <span class="text-heritage-gold italic">Sài Gòn</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-heritage-bronzeLight leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Kiệt tác kiến trúc hơn 130 năm tuổi giữa lòng Thành phố Hồ Chí Minh — nơi sắc vàng cổ điển, những ô cửa chớp xanh lá và mái vòm sắt vĩ đại lưu giữ ký ức của bao thế hệ.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#lich-su" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-heritage-green text-heritage-cream font-semibold hover:bg-heritage-greenDark transition-all shadow-heritage flex items-center justify-center gap-2">
+              <span>Khám phá Di sản</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#viet-buu-thiep" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-heritage-cream border-2 border-heritage-gold text-heritage-bronze font-semibold hover:bg-heritage-goldPale/60 transition-all flex items-center justify-center gap-2">
+              <span>Tạo Bưu Thiếp Ảo</span>
+              <svg class="w-4 h-4 text-heritage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột minh họa kiến trúc SVG tinh xảo -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl bg-heritage-paper p-4 sm:p-6 border border-heritage-gold/35 shadow-heritage">
+            <!-- Con tem nhỏ góc phải -->
+            <div class="hidden sm:flex absolute -top-4 -right-4 w-20 h-24 rounded-lg bg-heritage-cream border-2 border-dashed border-heritage-gold shadow-md flex-col items-center justify-center rotate-6 z-10">
+              <span class="text-[9px] font-bold tracking-widest text-heritage-green uppercase">Sài Gòn</span>
+              <span class="font-serif text-xl font-bold text-heritage-gold">1891</span>
+              <span class="text-[8px] text-heritage-bronzeLight">POSTE</span>
+            </div>
+
+            <!-- SVG Minh họa Mặt tiền Bưu Điện Sài Gòn -->
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-2xl bg-gradient-to-b from-[#DCEAF2] via-[#F3E6C8] to-[#FAF6EE]" role="img" aria-label="Minh họa mặt tiền Bưu điện Trung tâm Sài Gòn">
+              <!-- Mây nhẹ -->
+              <path d="M60 75 Q80 55 110 65 Q130 50 155 68 Q170 72 165 85 L55 85 Z" fill="#FFFFFF" opacity="0.7" />
+              <path d="M430 60 Q455 40 485 52 Q510 38 535 58 Q550 64 542 75 L425 75 Z" fill="#FFFFFF" opacity="0.65" />
+
+              <!-- Khối tòa nhà chính màu vàng di sản -->
+              <rect x="45" y="145" width="510" height="205" fill="#E8B84B" stroke="#2C241E" stroke-width="2" />
+              <!-- Mái ngói nghiêng hai bên -->
+              <polygon points="40,145 75,115 525,115 560,145" fill="#8C4A32" stroke="#2C241E" stroke-width="2" />
+
+              <!-- Đường phào chỉ ngang -->
+              <rect x="45" y="145" width="510" height="12" fill="#FAF6EE" stroke="#2C241E" stroke-width="1.5" />
+              <rect x="45" y="238" width="510" height="8" fill="#FAF6EE" stroke="#2C241E" stroke-width="1.5" />
+
+              <!-- Cánh trái: Cửa chớp xanh lá cổ điển -->
+              <g fill="#1F4E3D" stroke="#FAF6EE" stroke-width="2">
+                <rect x="75" y="172" width="32" height="52" rx="16" />
+                <rect x="130" y="172" width="32" height="52" rx="16" />
+                <rect x="75" y="265" width="32" height="58" rx="4" />
+                <rect x="130" y="265" width="32" height="58" rx="4" />
+              </g>
+
+              <!-- Cánh phải: Cửa chớp xanh lá cổ điển -->
+              <g fill="#1F4E3D" stroke="#FAF6EE" stroke-width="2">
+                <rect x="438" y="172" width="32" height="52" rx="16" />
+                <rect x="493" y="172" width="32" height="52" rx="16" />
+                <rect x="438" y="265" width="32" height="58" rx="4" />
+                <rect x="493" y="265" width="32" height="58" rx="4" />
+              </g>
+
+              <!-- Khối Trung Tâm (Sảnh chính & Mái vòm đồng hồ) -->
+              <rect x="195" y="110" width="210" height="240" fill="#D9A036" stroke="#2C241E" stroke-width="2" />
+              <!-- Vòm đầu hồi trung tâm -->
+              <path d="M190 110 Q300 35 410 110 Z" fill="#E8B84B" stroke="#2C241E" stroke-width="2" />
+              <path d="M210 110 Q300 52 390 110 Z" fill="#FAF6EE" stroke="#2C241E" stroke-width="1.5" />
+
+              <!-- Quốc kỳ nhỏ trên đỉnh -->
+              <line x1="300" y1="30" x2="300" y2="62" stroke="#2C241E" stroke-width="2.5" />
+              <rect x="300" y="32" width="26" height="17" fill="#DA251D" />
+              <polygon points="313,36 314.5,40 318.5,40 315.3,42.3 316.5,46 313,43.8 309.5,46 310.7,42.3 307.5,40 311.5,40" fill="#FFCD00" />
+
+              <!-- Chiếc đồng hồ cổ biểu tượng -->
+              <circle cx="300" cy="122" r="28" fill="#FAF6EE" stroke="#2C241E" stroke-width="3" />
+              <circle cx="300" cy="122" r="22" fill="none" stroke="#D9A036" stroke-width="1.5" stroke-dasharray="2 3" />
+              <!-- Kim đồng hồ (10:10) -->
+              <line x1="300" y1="122" x2="288" y2="113" stroke="#2C241E" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="300" y1="122" x2="314" y2="110" stroke="#2C241E" stroke-width="2" stroke-linecap="round" />
+              <circle cx="300" cy="122" r="2.5" fill="#1F4E3D" />
+
+              <!-- Dòng chữ 1886 - 1891 dưới đồng hồ -->
+              <rect x="255" y="158" width="90" height="18" rx="4" fill="#FAF6EE" stroke="#2C241E" stroke-width="1" />
+              <text x="300" y="171" text-anchor="middle" font-family="serif" font-size="11" font-weight="bold" fill="#2C241E">1886 - 1891</text>
+
+              <!-- 3 Cổng vòm lối vào chính -->
+              <path d="M215 350 V260 A20 20 0 0 1 255 260 V350 Z" fill="#1F4E3D" stroke="#FAF6EE" stroke-width="2.5" />
+              <path d="M272 350 V248 A28 28 0 0 1 328 248 V350 Z" fill="#143529" stroke="#FAF6EE" stroke-width="3" />
+              <path d="M345 350 V260 A20 20 0 0 1 385 260 V350 Z" fill="#1F4E3D" stroke="#FAF6EE" stroke-width="2.5" />
+
+              <!-- Bậc thềm & Sân trước -->
+              <rect x="20" y="350" width="560" height="14" rx="2" fill="#D8C9B0" stroke="#2C241E" stroke-width="1.5" />
+              <rect x="0" y="364" width="600" height="36" fill="#C7B69B" />
+
+              <!-- Cây xanh hai bên -->
+              <g>
+                <rect x="22" y="315" width="8" height="35" fill="#5C4D42" />
+                <circle cx="26" cy="298" r="22" fill="#1F4E3D" />
+                <circle cx="18" cy="285" r="14" fill="#2A654F" />
+              </g>
+              <g>
+                <rect x="570" y="315" width="8" height="35" fill="#5C4D42" />
+                <circle cx="574" cy="298" r="22" fill="#1F4E3D" />
+                <circle cx="582" cy="285" r="14" fill="#2A654F" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dải thông số nổi bật -->
+      <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="rounded-2xl bg-heritage-cream border border-heritage-gold/30 p-5 shadow-sm hover:border-heritage-gold transition-colors">
+          <p class="text-xs uppercase tracking-wider text-heritage-green font-semibold">Năm xây dựng</p>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-heritage-bronze mt-1">1886–1891</p>
+          <p class="text-xs text-heritage-bronzeLight mt-1">Hơn 130 năm lịch sử</p>
+        </div>
+        <div class="rounded-2xl bg-heritage-cream border border-heritage-gold/30 p-5 shadow-sm hover:border-heritage-gold transition-colors">
+          <p class="text-xs uppercase tracking-wider text-heritage-green font-semibold">Kiến trúc sư</p>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-heritage-bronze mt-1">Alfred Foulhoux</p>
+          <p class="text-xs text-heritage-bronzeLight mt-1">Phong cách Châu Âu – Á Đông</p>
+        </div>
+        <div class="rounded-2xl bg-heritage-cream border border-heritage-gold/30 p-5 shadow-sm hover:border-heritage-gold transition-colors">
+          <p class="text-xs uppercase tracking-wider text-heritage-green font-semibold">Vị trí đắc địa</p>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-heritage-bronze mt-1">Số 2 Công xã Paris</p>
+          <p class="text-xs text-heritage-bronzeLight mt-1">Phường Bến Nghé, Quận 1</p>
+        </div>
+        <div class="rounded-2xl bg-heritage-green text-heritage-cream p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-heritage-goldLight font-semibold">Vé tham quan</p>
+          <p class="font-serif text-2xl sm:text-3xl font-bold mt-1">Miễn Phí</p>
+          <p class="text-xs text-heritage-cream/80 mt-1">Mở cửa đón khách mỗi ngày</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. DÒNG THỜI GIAN LỊCH SỬ ==================== -->
+  <section id="lich-su" class="py-16 lg:py-24 bg-heritage-paper/70 border-y border-heritage-gold/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-green">Hành Trình Qua Hai Thế Kỷ</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-bronze mt-2">Dòng Thời Gian Lịch Sử</h2>
+        <p class="text-heritage-bronzeLight mt-3">Chọn từng cột mốc bên dưới để khám phá câu chuyện hình thành và phát triển của Bưu điện Trung tâm Sài Gòn.</p>
+      </div>
+
+      <!-- Thanh chọn cột mốc tương tác -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8" role="tablist" aria-label="Các mốc lịch sử">
+        <button data-era="0" class="timeline-btn active-era text-left p-4 rounded-2xl border-2 border-heritage-green bg-heritage-green text-heritage-cream transition-all shadow-sm">
+          <span class="block text-xs uppercase tracking-wider opacity-80">Khởi nguyên</span>
+          <span class="block font-serif text-xl font-bold mt-0.5">1860–1863</span>
+        </button>
+        <button data-era="1" class="timeline-btn text-left p-4 rounded-2xl border-2 border-heritage-gold/30 bg-heritage-cream text-heritage-bronze hover:border-heritage-gold transition-all">
+          <span class="block text-xs uppercase tracking-wider text-heritage-green">Kiến thiết</span>
+          <span class="block font-serif text-xl font-bold mt-0.5">1886–1891</span>
+        </button>
+        <button data-era="2" class="timeline-btn text-left p-4 rounded-2xl border-2 border-heritage-gold/30 bg-heritage-cream text-heritage-bronze hover:border-heritage-gold transition-all">
+          <span class="block text-xs uppercase tracking-wider text-heritage-green">Bước ngoặt</span>
+          <span class="block font-serif text-xl font-bold mt-0.5">1975</span>
+        </button>
+        <button data-era="3" class="timeline-btn text-left p-4 rounded-2xl border-2 border-heritage-gold/30 bg-heritage-cream text-heritage-bronze hover:border-heritage-gold transition-all">
+          <span class="block text-xs uppercase tracking-wider text-heritage-green">Di sản sống</span>
+          <span class="block font-serif text-xl font-bold mt-0.5">Ngày nay</span>
+        </button>
+      </div>
+
+      <!-- Bảng hiển thị chi tiết cột mốc -->
+      <div id="timeline-card" class="rounded-3xl bg-heritage-cream border border-heritage-gold/35 p-6 sm:p-10 shadow-heritage transition-all duration-300">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-heritage-paper border border-heritage-gold/25 text-center">
+            <span id="tl-badge" class="px-3 py-1 rounded-full bg-heritage-goldPale text-heritage-green text-xs font-bold uppercase tracking-wider">Cột mốc 01</span>
+            <div id="tl-year" class="font-serif text-4xl sm:text-5xl font-bold text-heritage-gold mt-3">1860–1863</div>
+            <p id="tl-sub" class="text-sm font-medium text-heritage-bronze mt-2">Sở Dây Thép Sài Gòn</p>
+          </div>
+          <div class="md:col-span-8 space-y-4">
+            <h3 id="tl-title" class="font-serif text-2xl sm:text-3xl font-bold text-heritage-bronze">Tiền thân Sở dây thép Sài Gòn</h3>
+            <p id="tl-desc" class="text-heritage-bronzeLight leading-relaxed text-base">
+              Năm 1860, người Pháp cho xây dựng Sở dây thép Sài Gòn (Télégraphe) với quy mô nhỏ bằng gạch ngói đơn sơ, đặt nền móng cho hệ thống thông tin liên lạc hiện đại đầu tiên tại Nam Kỳ. Đến năm 1863, công trình chính thức khánh thành và phát hành những con tem đầu tiên có hình cánh cò.
+            </p>
+            <div id="tl-highlight" class="inline-flex items-center gap-2 text-sm font-medium text-heritage-green bg-heritage-green/10 px-4 py-2 rounded-xl">
+              <span>✦</span>
+              <span>Điểm nhấn: Khai sinh mạng lưới bưu chính & điện tín đầu tiên tại Sài Gòn.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. NGHỆ THUẬT KIẾN TRÚC ==================== -->
+  <section id="kien-truc" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-green">Hòa Quyện Đông – Tây</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-bronze mt-2">Nghệ Thuật Kiến Trúc Độc Bản</h2>
+        </div>
+        <p class="text-heritage-bronzeLight max-w-md text-sm sm:text-base">
+          Mỗi chi tiết từ mái vòm sắt đến chiếc bốt điện thoại gỗ đều kể một câu chuyện tinh xảo về kỹ thuật xây dựng cuối thế kỷ 19.
+        </p>
+      </div>
+
+      <!-- Tabs Kiến Trúc -->
+      <div class="flex flex-wrap gap-2.5 mb-8" id="arch-tabs">
+        <button data-arch="0" class="arch-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-heritage-green text-heritage-cream shadow-sm transition-all">Mặt tiền & Đồng hồ cổ</button>
+        <button data-arch="1" class="arch-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-heritage-paper text-heritage-bronze hover:bg-heritage-goldPale transition-all">Mái vòm sắt & Đại sảnh</button>
+        <button data-arch="2" class="arch-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-heritage-paper text-heritage-bronze hover:bg-heritage-goldPale transition-all">Hai bức bản đồ cổ</button>
+        <button data-arch="3" class="arch-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-heritage-paper text-heritage-bronze hover:bg-heritage-goldPale transition-all">Bốt điện thoại & Ghế gỗ</button>
+        <button data-arch="4" class="arch-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-heritage-paper text-heritage-bronze hover:bg-heritage-goldPale transition-all">Chân dung Chủ tịch Hồ Chí Minh</button>
+      </div>
+
+      <!-- Khung hiển thị chi tiết Kiến Trúc -->
+      <div class="rounded-3xl bg-heritage-cream border border-heritage-gold/35 overflow-hidden shadow-heritage">
+        <div class="grid lg:grid-cols-12">
+          <!-- Minh họa SVG động theo từng tab -->
+          <div class="lg:col-span-5 bg-heritage-paper p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-heritage-gold/25">
+            <div id="arch-svg-container" class="w-full max-w-xs">
+              <!-- Sẽ được điền bằng JS -->
+            </div>
+          </div>
+          <!-- Nội dung mô tả -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+            <span id="arch-tag" class="w-fit px-3 py-1 rounded-full bg-heritage-goldPale text-heritage-green text-xs font-bold uppercase tracking-wider">Điểm nhấn mặt tiền</span>
+            <h3 id="arch-title" class="font-serif text-2xl sm:text-3xl font-bold text-heritage-bronze">Mặt tiền vàng cổ điển & Chiếc đồng hồ lớn</h3>
+            <p id="arch-desc" class="text-heritage-bronzeLight leading-relaxed">
+              Bao phủ bởi sắc vàng kem ấm áp kết hợp hệ thống cửa chớp gỗ sơn xanh lá đặc trưng của kiến trúc thuộc địa thích nghi khí hậu nhiệt đới. Nổi bật nhất trên vòm cổng chính là chiếc đồng hồ tròn cỡ lớn được đặt trang trọng phía trên dòng chữ 1886–1891, cùng các bảng đắp nổi vinh danh những nhà khoa học vĩ đại của nhân loại.
+            </p>
+            <ul id="arch-points" class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-heritage-bronze">
+              <!-- Sẽ được điền bằng JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. TRẢI NGHIỆM KHÔNG THỂ BỎ LỠ ==================== -->
+  <section id="trai-nghiem" class="py-16 lg:py-24 bg-heritage-green text-heritage-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-goldLight">Chạm Vào Ký Ức Sài Gòn</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Trải Nghiệm Không Thể Bỏ Lỡ</h2>
+        <p class="text-heritage-cream/80 mt-3">Không chỉ là một điểm check-in, Bưu điện Sài Gòn vẫn đang sống động từng ngày với những trải nghiệm mang đậm hơi thở thời gian.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="rounded-2xl bg-heritage-greenDark/70 border border-heritage-gold/30 p-6 hover:-translate-y-1.5 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-heritage-gold/20 text-heritage-goldLight flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-heritage-goldLight mb-2">Gửi bưu thiếp viết tay</h3>
+          <p class="text-sm text-heritage-cream/85 leading-relaxed">
+            Chọn một tấm bưu thiếp in hình Sài Gòn xưa, nắn nót vài dòng chữ tay, dán con tem bưu chính và thả vào thùng thư để gửi đến bạn bè khắp năm châu.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-2xl bg-heritage-greenDark/70 border border-heritage-gold/30 p-6 hover:-translate-y-1.5 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-heritage-gold/20 text-heritage-goldLight flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-heritage-goldLight mb-2">Săn ảnh kiến trúc cổ</h3>
+          <p class="text-sm text-heritage-cream/85 leading-relaxed">
+            Ánh nắng sớm chiếu xiên qua ô cửa vòm, nền gạch bông cổ điển và hành lang vàng rực tạo nên những khung hình đậm chất điện ảnh.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-2xl bg-heritage-greenDark/70 border border-heritage-gold/30 p-6 hover:-translate-y-1.5 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-heritage-gold/20 text-heritage-goldLight flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-heritage-goldLight mb-2">Quầy lưu niệm & Tem thư</h3>
+          <p class="text-sm text-heritage-cream/85 leading-relaxed">
+            Ghé thăm các gian hàng hai bên đại sảnh để sưu tầm tem cổ, mô hình kiến trúc, tranh sơn mài và những món quà thủ công tinh tế.
+          </p>
+        </div>
+
+        <!-- Card 4: Cố nghệ nhân Dương Văn Ngộ -->
+        <div class="rounded-2xl bg-heritage-gold/15 border border-heritage-gold/60 p-6 hover:-translate-y-1.5 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-heritage-gold text-heritage-bronze flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-heritage-goldLight mb-2">Huyền thoại Dương Văn Ngộ</h3>
+          <p class="text-sm text-heritage-cream/90 leading-relaxed">
+            Nhắc đến Bưu điện Sài Gòn là nhớ đến cố nghệ nhân Dương Văn Ngộ — người viết thư thuê cuối cùng suốt hơn 30 năm, thông thạo tiếng Anh, Pháp, đã kết nối hàng vạn bức thư tình và thư gia đình đi khắp thế giới.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. GÓC VIẾT BƯU THIẾP SÀI GÒN (INTERACTIVE) ==================== -->
+  <section id="viet-buu-thiep" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-green">Trải Nghiệm Tương Tác</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-bronze mt-2">Góc Viết Bưu Thiếp Sài Gòn</h2>
+        <p class="text-heritage-bronzeLight mt-3">Tự tay soạn một tấm bưu thiếp kỷ niệm, chọn con tem cổ, đóng dấu mộc bưu điện và lưu về máy như một món quà từ Sài Gòn.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Bảng điều khiển bên trái -->
+        <div class="lg:col-span-5 rounded-3xl bg-heritage-cream border border-heritage-gold/35 p-6 sm:p-8 shadow-heritage space-y-5">
+          <div>
+            <label for="pc-to" class="block text-xs font-bold uppercase tracking-wider text-heritage-green mb-1.5">Gửi đến (Người nhận)</label>
+            <input id="pc-to" type="text" maxlength="40" value="Người bạn phương xa" placeholder="Nhập tên người nhận..." class="w-full px-4 py-2.5 rounded-xl bg-heritage-paper/60 border border-heritage-gold/40 focus:outline-none focus:border-heritage-green text-heritage-bronze text-sm" />
+          </div>
+
+          <div>
+            <label for="pc-from" class="block text-xs font-bold uppercase tracking-wider text-heritage-green mb-1.5">Từ (Người gửi)</label>
+            <input id="pc-from" type="text" maxlength="35" value="Một buổi chiều nắng Sài Gòn" placeholder="Tên của bạn..." class="w-full px-4 py-2.5 rounded-xl bg-heritage-paper/60 border border-heritage-gold/40 focus:outline-none focus:border-heritage-green text-heritage-bronze text-sm" />
+          </div>
+
+          <div>
+            <label for="pc-msg" class="block text-xs font-bold uppercase tracking-wider text-heritage-green mb-1.5">Lời nhắn yêu thương</label>
+            <textarea id="pc-msg" rows="3" maxlength="160" placeholder="Viết vài dòng kỷ niệm từ Bưu điện Sài Gòn..." class="w-full px-4 py-2.5 rounded-xl bg-heritage-paper/60 border border-heritage-gold/40 focus:outline-none focus:border-heritage-green text-heritage-bronze text-sm resize-none">Gửi bạn chút nắng vàng cổ điển từ Bưu điện Trung tâm Sài Gòn. Mong một ngày sớm nhất chúng ta sẽ cùng dạo bước dưới mái vòm trăm năm tuổi này!</textarea>
+          </div>
+
+          <!-- Chọn mẫu tem -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-heritage-green mb-2">Chọn mẫu tem bưu chính cổ</span>
+            <div class="grid grid-cols-4 gap-2.5" id="stamp-selector">
+              <button type="button" data-stamp="0" class="stamp-opt p-2 rounded-xl border-2 border-heritage-green bg-heritage-paper flex flex-col items-center gap-1 transition-all">
+                <span class="text-lg">🏛️</span>
+                <span class="text-[10px] font-semibold">Mái Vòm</span>
+              </button>
+              <button type="button" data-stamp="1" class="stamp-opt p-2 rounded-xl border-2 border-heritage-gold/30 bg-heritage-cream hover:border-heritage-gold flex flex-col items-center gap-1 transition-all">
+                <span class="text-lg">🕰️</span>
+                <span class="text-[10px] font-semibold">Đồng Hồ</span>
+              </button>
+              <button type="button" data-stamp="2" class="stamp-opt p-2 rounded-xl border-2 border-heritage-gold/30 bg-heritage-cream hover:border-heritage-gold flex flex-col items-center gap-1 transition-all">
+                <span class="text-lg">🪷</span>
+                <span class="text-[10px] font-semibold">Hoa Sen</span>
+              </button>
+              <button type="button" data-stamp="3" class="stamp-opt p-2 rounded-xl border-2 border-heritage-gold/30 bg-heritage-cream hover:border-heritage-gold flex flex-col items-center gap-1 transition-all">
+                <span class="text-lg">🕊️</span>
+                <span class="text-[10px] font-semibold">Bồ Câu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chọn màu giấy -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-heritage-green mb-2">Chọn màu giấy bưu thiếp</span>
+            <div class="flex items-center gap-3" id="paper-selector">
+              <button type="button" data-bg="#FAF6EE" title="Giấy Kem Cổ" class="paper-opt w-9 h-9 rounded-full bg-[#FAF6EE] border-2 border-heritage-green ring-2 ring-heritage-green/30"></button>
+              <button type="button" data-bg="#F7EBD2" title="Vàng Di Sản" class="paper-opt w-9 h-9 rounded-full bg-[#F7EBD2] border-2 border-heritage-gold/50"></button>
+              <button type="button" data-bg="#EAF2EE" title="Xanh Ngọc Nhạt" class="paper-opt w-9 h-9 rounded-full bg-[#EAF2EE] border-2 border-heritage-gold/50"></button>
+              <button type="button" data-bg="#F6EAE7" title="Hồng Phấn Xưa" class="paper-opt w-9 h-9 rounded-full bg-[#F6EAE7] border-2 border-heritage-gold/50"></button>
+            </div>
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <button id="btn-stamp" type="button" class="px-5 py-3 rounded-xl bg-heritage-gold text-heritage-bronze font-bold text-sm hover:bg-heritage-goldLight transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Đóng Dấu Bưu Điện</span>
+            </button>
+            <button id="btn-download" type="button" class="px-5 py-3 rounded-xl bg-heritage-green text-heritage-cream font-bold text-sm hover:bg-heritage-greenDark transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Tải Bưu Thiếp (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bản xem trước bưu thiếp trực tiếp bên phải -->
+        <div class="lg:col-span-7">
+          <div id="postcard-preview" class="relative rounded-2xl shadow-postcard border border-heritage-gold/40 overflow-hidden transition-colors duration-300" style="background-color: #FAF6EE;">
+            <!-- Viền Airmail trên cùng -->
+            <div class="airmail-border"></div>
+
+            <div class="p-6 sm:p-10 relative">
+              <!-- Tiêu đề nhỏ trên bưu thiếp -->
+              <div class="flex items-start justify-between gap-4 border-b border-heritage-gold/30 pb-4 mb-6">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.25em] text-heritage-green font-bold">Bưu Chính Việt Nam • Par Avion</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-heritage-bronze mt-0.5">BƯU THIẾP SÀI GÒN</h3>
+                </div>
+
+                <!-- Khu vực Tem & Dấu Mộc -->
+                <div class="relative flex items-center">
+                  <!-- Dấu mộc tròn Bưu điện Sài Gòn -->
+                  <div id="postmark-seal" class="hidden sm:flex absolute -left-20 top-1 w-24 h-24 rounded-full border-2 border-heritage-airmailRed/80 text-heritage-airmailRed/85 flex-col items-center justify-center text-center p-1 -rotate-12 pointer-events-none select-none opacity-80">
+                    <div class="w-full h-full rounded-full border border-dashed border-heritage-airmailRed/70 flex flex-col items-center justify-center px-1">
+                      <span class="text-[7px] font-bold tracking-wider uppercase leading-tight">BƯU ĐIỆN SÀI GÒN</span>
+                      <span id="postmark-date" class="text-[9px] font-extrabold my-0.5 border-y border-heritage-airmailRed/60 px-1">04.12.2026</span>
+                      <span class="text-[7px] font-bold tracking-widest uppercase">VIỆT NAM</span>
+                    </div>
+                  </div>
+
+                  <!-- Con tem SVG -->
+                  <div id="preview-stamp" class="w-20 h-24 rounded-md border-2 border-dashed border-heritage-gold bg-heritage-cream p-1.5 shadow-sm flex flex-col items-center justify-between text-center">
+                    <!-- Nội dung tem cập nhật qua JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nội dung 2 cột kiểu bưu thiếp cổ điển -->
+              <div class="grid sm:grid-cols-12 gap-6 min-h-[190px]">
+                <!-- Cột lời chúc -->
+                <div class="sm:col-span-7 sm:border-r border-heritage-gold/30 sm:pr-6 flex flex-col justify-between">
+                  <p id="preview-msg" class="font-serif italic text-heritage-bronze text-base sm:text-lg leading-relaxed break-words">
+                    Gửi bạn chút nắng vàng cổ điển từ Bưu điện Trung tâm Sài Gòn. Mong một ngày sớm nhất chúng ta sẽ cùng dạo bước dưới mái vòm trăm năm tuổi này!
+                  </p>
+                  <p class="text-xs text-heritage-bronzeLight mt-6 pt-3 border-t border-heritage-gold/20">
+                    Từ: <span id="preview-from" class="font-semibold text-heritage-bronze">Một buổi chiều nắng Sài Gòn</span>
+                  </p>
+                </div>
+
+                <!-- Cột địa chỉ người nhận -->
+                <div class="sm:col-span-5 flex flex-col justify-center space-y-4">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-heritage-green font-bold">Kính gửi:</span>
+                    <p id="preview-to" class="font-serif text-lg font-bold text-heritage-bronze border-b border-heritage-bronze/25 pb-1 mt-1 break-words">
+                      Người bạn phương xa
+                    </p>
+                  </div>
+                  <div class="space-y-3 pt-1">
+                    <div class="border-b border-heritage-bronze/20 pb-1 text-xs text-heritage-bronzeLight">Số 2 Công xã Paris, Quận 1</div>
+                    <div class="border-b border-heritage-bronze/20 pb-1 text-xs text-heritage-bronzeLight">Thành phố Hồ Chí Minh, Việt Nam</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Viền Airmail dưới cùng -->
+            <div class="airmail-border"></div>
+          </div>
+
+          <!-- Thông báo nhỏ dưới bưu thiếp -->
+          <div id="postcard-toast" class="mt-4 hidden items-center justify-between px-4 py-3 rounded-xl bg-heritage-green text-heritage-cream text-sm shadow-sm">
+            <span id="toast-text">Đã đóng dấu mộc Bưu điện Sài Gòn!</span>
+            <span class="text-heritage-goldLight font-bold">✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. THÔNG TIN THAM QUAN & FAQ ==================== -->
+  <section id="tham-quan" class="py-16 lg:py-24 bg-heritage-paper/70 border-t border-heritage-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- Cột Thông Tin Tham Quan -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-green">Lên Kế Hoạch Ghé Thăm</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-bronze mt-2">Thông Tin Tham Quan</h2>
+          </div>
+
+          <div class="rounded-3xl bg-heritage-cream border border-heritage-gold/35 p-6 space-y-5 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-heritage-goldPale text-heritage-green flex items-center justify-center shrink-0">📍</div>
+              <div>
+                <h3 class="font-bold text-heritage-bronze text-sm">Địa chỉ</h3>
+                <p class="text-sm text-heritage-bronzeLight mt-0.5">Số 2 Công xã Paris, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-heritage-goldPale text-heritage-green flex items-center justify-center shrink-0">🕒</div>
+              <div>
+                <h3 class="font-bold text-heritage-bronze text-sm">Giờ mở cửa</h3>
+                <p class="text-sm text-heritage-bronzeLight mt-0.5">Thứ 2 – Thứ 7: <strong class="text-heritage-bronze">07:30 – 18:00</strong></p>
+                <p class="text-sm text-heritage-bronzeLight">Chủ nhật: <strong class="text-heritage-bronze">08:00 – 17:00</strong></p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-heritage-goldPale text-heritage-green flex items-center justify-center shrink-0">🎟️</div>
+              <div>
+                <h3 class="font-bold text-heritage-bronze text-sm">Giá vé vào cổng</h3>
+                <p class="text-sm text-heritage-green font-semibold mt-0.5">Hoàn toàn miễn phí</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-heritage-gold/25">
+              <h3 class="font-bold text-heritage-bronze text-sm mb-3">Điểm tham quan lân cận (đi bộ 2–5 phút)</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-heritage-paper text-xs font-medium text-heritage-bronze border border-heritage-gold/30">⛪ Nhà thờ Đức Bà</span>
+                <span class="px-3 py-1.5 rounded-lg bg-heritage-paper text-xs font-medium text-heritage-bronze border border-heritage-gold/30">📚 Đường sách Nguyễn Văn Bình</span>
+                <span class="px-3 py-1.5 rounded-lg bg-heritage-paper text-xs font-medium text-heritage-bronze border border-heritage-gold/30">🏛️ Dinh Độc Lập</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột Câu Hỏi Thường Gặp (FAQ Accordion) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-green">Giải Đáp Nhanh</span>
+            <h2 class="font-serif text-3xl font-bold text-heritage-bronze mt-2">Câu Hỏi Thường Gặp</h2>
+          </div>
+
+          <div class="space-y-3" id="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-item rounded-2xl bg-heritage-cream border border-heritage-gold/30 overflow-hidden">
+              <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-heritage-bronze hover:bg-heritage-paper/50 transition-colors">
+                <span>Có được chụp ảnh bên trong Bưu điện Sài Gòn không?</span>
+                <span class="faq-icon text-heritage-green text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-heritage-bronzeLight leading-relaxed">
+                Có! Du khách được thoải mái chụp ảnh lưu niệm miễn phí bằng điện thoại hoặc máy ảnh cá nhân. Tuy nhiên, vui lòng giữ trật tự, không sử dụng đèn flash quá mạnh và tránh cản trở khu vực giao dịch của nhân viên bưu điện.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item rounded-2xl bg-heritage-cream border border-heritage-gold/30 overflow-hidden">
+              <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-heritage-bronze hover:bg-heritage-paper/50 transition-colors">
+                <span>Gửi bưu thiếp từ đây đi trong nước và quốc tế mất bao lâu?</span>
+                <span class="faq-icon text-heritage-green text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-heritage-bronzeLight leading-relaxed">
+                Bưu thiếp gửi trong nước thường mất khoảng 3–5 ngày làm việc. Đối với bưu thiếp gửi ra nước ngoài (Châu Âu, Mỹ, Úc, Nhật Bản...), thời gian vận chuyển bằng đường hàng không thường dao động từ 10–21 ngày tùy quốc gia.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item rounded-2xl bg-heritage-cream border border-heritage-gold/30 overflow-hidden">
+              <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-heritage-bronze hover:bg-heritage-paper/50 transition-colors">
+                <span>Đến tham quan thì gửi xe máy hoặc ô tô ở đâu?</span>
+                <span class="faq-icon text-heritage-green text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-heritage-bronzeLight leading-relaxed">
+                Bạn có thể gửi xe máy ngay tại bãi giữ xe phía bên hông Bưu điện (gần Đường sách Nguyễn Văn Bình) hoặc các bãi giữ xe công cộng quanh khu vực Công viên 30/4 và đường Hàn Thuyên.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item rounded-2xl bg-heritage-cream border border-heritage-gold/30 overflow-hidden">
+              <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-heritage-bronze hover:bg-heritage-paper/50 transition-colors">
+                <span>Thời điểm nào trong ngày đẹp nhất để ghé thăm?</span>
+                <span class="faq-icon text-heritage-green text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-heritage-bronzeLight leading-relaxed">
+                Buổi sáng từ 08:00 đến 10:00 là thời điểm lý tưởng nhất: nắng dịu nhẹ chiếu trực tiếp lên mặt tiền vàng rực, không gian bên trong còn thoáng đãng và bạn có thể kết hợp dạo Đường sách ngay bên cạnh.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER CỔ ĐIỂN ==================== -->
+  <footer class="bg-heritage-bronze text-heritage-cream">
+    <div class="airmail-border"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8 items-center">
+        <div>
+          <span class="font-serif text-2xl font-bold text-heritage-goldLight">Bưu Điện Trung Tâm Sài Gòn</span>
+          <p class="text-sm text-heritage-cream/70 mt-2 leading-relaxed">
+            Di sản kiến trúc và ký ức văn hóa hơn 130 năm tuổi giữa lòng Thành phố Hồ Chí Minh.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 md:justify-center text-sm text-heritage-cream/80">
+          <a href="#tong-quan" class="hover:text-heritage-goldLight transition-colors">Tổng quan</a>
+          <a href="#lich-su" class="hover:text-heritage-goldLight transition-colors">Lịch sử</a>
+          <a href="#kien-truc" class="hover:text-heritage-goldLight transition-colors">Kiến trúc</a>
+          <a href="#viet-buu-thiep" class="hover:text-heritage-goldLight transition-colors">Viết Bưu Thiếp</a>
+          <a href="#tham-quan" class="hover:text-heritage-goldLight transition-colors">Tham quan</a>
+        </div>
+
+        <div class="md:text-right text-xs text-heritage-cream/60 space-y-1">
+          <p>Số 2 Công xã Paris, Q.1, TP. Hồ Chí Minh</p>
+          <p>© 2026 Di Sản Sài Gòn. Thiết kế mang cảm hứng bưu chính cổ điển.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Canvas ẩn dùng để xuất ảnh PNG bưu thiếp chất lượng cao -->
+  <canvas id="export-canvas" width="1200" height="750" class="hidden"></canvas>
+
+  <!-- ==================== JAVASCRIPT TƯƠNG TÁC ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 1. MOBILE MENU TOGGLE */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      /* 2. SCROLL REVEAL ANIMATION */
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => observer.observe(el));
+
+      /* 3. DÒNG THỜI GIAN LỊCH SỬ (INTERACTIVE TIMELINE) */
+      const timelineData = [
+        {
+          badge: 'Cột mốc 01',
+          year: '1860–1863',
+          sub: 'Sở Dây Thép Sài Gòn',
+          title: 'Tiền thân Sở dây thép Sài Gòn',
+          desc: 'Năm 1860, người Pháp cho xây dựng Sở dây thép Sài Gòn (Télégraphe) với quy mô nhỏ bằng gạch ngói đơn sơ, đặt nền móng cho hệ thống thông tin liên lạc hiện đại đầu tiên tại Nam Kỳ. Đến năm 1863, công trình chính thức khánh thành và phát hành những con tem đầu tiên có hình cánh cò.',
+          highlight: 'Khai sinh mạng lưới bưu chính & điện tín đầu tiên tại Sài Gòn.'
+        },
+        {
+          badge: 'Cột mốc 02',
+          year: '1886–1891',
+          sub: 'Kiệt tác của Alfred Foulhoux',
+          title: 'Xây dựng công trình kiến trúc hiện tại',
+          desc: 'Do nhu cầu liên lạc tăng cao, công trình mới được khởi công năm 1886 và hoàn thành năm 1891 theo thiết kế của kiến trúc sư trưởng Alfred Foulhoux. Tòa nhà là sự kết hợp tuyệt mỹ giữa phong cách kiến trúc Phục Hưng Châu Âu với các hoa văn trang trí mang đậm bản sắc Á Đông.',
+          highlight: 'Sở hữu kết cấu mái vòm sắt rộng lớn và mặt tiền vàng biểu tượng.'
+        },
+        {
+          badge: 'Cột mốc 03',
+          year: '1975',
+          sub: 'Dấu ấn lịch sử mới',
+          title: 'Bưu điện Trung tâm Thành phố Hồ Chí Minh',
+          desc: 'Sau ngày đất nước thống nhất năm 1975, công trình chính thức mang tên Bưu điện Trung tâm Thành phố Hồ Chí Minh. Bức chân dung Chủ tịch Hồ Chí Minh được treo trang trọng tại vị trí trung tâm đại sảnh, tiếp nối sứ mệnh kết nối thông tin của thành phố.',
+          highlight: 'Trở thành trung tâm bưu chính huyết mạch của miền Nam.'
+        },
+        {
+          badge: 'Cột mốc 04',
+          year: 'Ngày nay',
+          sub: 'Di sản sống giữa lòng đô thị',
+          title: 'Biểu tượng văn hóa – du lịch hàng đầu',
+          desc: 'Trải qua hơn 130 năm, Bưu điện Trung tâm Sài Gòn vẫn hoạt động đúng công năng ban đầu, đồng thời được tạp chí Architectural Digest bình chọn là một trong những bưu điện đẹp nhất thế giới, thu hút hàng triệu du khách trong và ngoài nước mỗi năm.',
+          highlight: 'Điểm đến di sản không thể thiếu khi đặt chân tới TP. Hồ Chí Minh.'
+        }
+      ];
+
+      const timelineBtns = document.querySelectorAll('.timeline-btn');
+      timelineBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.era, 10);
+          const item = timelineData[idx];
+
+          timelineBtns.forEach(b => {
+            b.classList.remove('bg-heritage-green', 'text-heritage-cream', 'border-heritage-green', 'shadow-sm');
+            b.classList.add('bg-heritage-cream', 'text-heritage-bronze', 'border-heritage-gold/30');
+          });
+          btn.classList.remove('bg-heritage-cream', 'text-heritage-bronze', 'border-heritage-gold/30');
+          btn.classList.add('bg-heritage-green', 'text-heritage-cream', 'border-heritage-green', 'shadow-sm');
+
+          document.getElementById('tl-badge').textContent = item.badge;
+          document.getElementById('tl-year').textContent = item.year;
+          document.getElementById('tl-sub').textContent = item.sub;
+          document.getElementById('tl-title').textContent = item.title;
+          document.getElementById('tl-desc').textContent = item.desc;
+          document.getElementById('tl-highlight').innerHTML = `<span>✦</span><span>Điểm nhấn: ${item.highlight}</span>`;
+        });
+      });
+
+      /* 4. NGHỆ THUẬT KIẾN TRÚC (INTERACTIVE TABS) */
+      const archData = [
+        {
+          tag: 'Điểm nhấn mặt tiền',
+          title: 'Mặt tiền vàng cổ điển & Chiếc đồng hồ lớn',
+          desc: 'Bao phủ bởi sắc vàng kem ấm áp kết hợp hệ thống cửa chớp gỗ sơn xanh lá đặc trưng. Nổi bật nhất trên vòm cổng chính là chiếc đồng hồ tròn cỡ lớn đặt trang trọng phía trên dòng chữ 1886–1891, cùng các bảng đắp nổi vinh danh những nhà khoa học vĩ đại như Benjamin Franklin, Volta, Faraday...',
+          points: ['Sắc vàng di sản & cửa chớp xanh lá', 'Đồng hồ cổ hoạt động bền bỉ trên vòm cổng', 'Phù điêu vinh danh các nhà phát minh', 'Hệ thống mái vòm cửa sổ đối xứng'],
+          svg: `<svg viewBox="0 0 240 200" class="w-full h-auto"><rect x="20" y="30" width="200" height="150" rx="12" fill="#E8B84B" stroke="#2C241E" stroke-width="2.5"/><path d="M40 30 Q120 -10 200 30" fill="#FAF6EE" stroke="#2C241E" stroke-width="2"/><circle cx="120" cy="85" r="38" fill="#FAF6EE" stroke="#2C241E" stroke-width="3"/><circle cx="120" cy="85" r="30" fill="none" stroke="#D9A036" stroke-width="1.5" stroke-dasharray="3 4"/><line x1="120" y1="85" x2="104" y2="72" stroke="#2C241E" stroke-width="3" stroke-linecap="round"/><line x1="120" y1="85" x2="140" y2="68" stroke="#2C241E" stroke-width="2.5" stroke-linecap="round"/><circle cx="120" cy="85" r="3.5" fill="#1F4E3D"/><rect x="75" y="138" width="90" height="22" rx="4" fill="#1F4E3D"/><text x="120" y="153" text-anchor="middle" fill="#FAF6EE" font-family="serif" font-size="12" font-weight="bold">1886 – 1891</text></svg>`
+        },
+        {
+          tag: 'Không gian nội thất',
+          title: 'Mái vòm sắt khổng lồ & Đại sảnh thoáng đạt',
+          desc: 'Bước qua cánh cửa chính, du khách sẽ choáng ngợp trước hệ thống mái vòm sắt uốn cong cao vút chạy dọc chiều dài tòa nhà, nâng đỡ bởi những hàng cột sắt xanh cổ điển. Thiết kế này giúp đón ánh sáng tự nhiên và lưu thông không khí cực tốt cho không gian sảnh rộng lớn.',
+          points: ['Kết cấu khung sắt tiền chế thế kỷ 19', 'Cột sắt đúc hoa văn sơn xanh cổ điển', 'Trần vòm cao giúp không gian luôn mát mẻ', 'Nền gạch bông lát hoa văn cổ xưa'],
+          svg: `<svg viewBox="0 0 240 200" class="w-full h-auto"><path d="M25 180 V95 A95 80 0 0 1 215 95 V180 Z" fill="#FAF6EE" stroke="#2C241E" stroke-width="2.5"/><path d="M45 180 V100 A75 62 0 0 1 195 100 V180" fill="none" stroke="#1F4E3D" stroke-width="3"/><path d="M70 180 V108 A50 42 0 0 1 170 108 V180" fill="none" stroke="#D9A036" stroke-width="2.5"/><line x1="120" y1="15" x2="120" y2="180" stroke="#1F4E3D" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="15" y="175" width="210" height="10" rx="3" fill="#D9A036" stroke="#2C241E" stroke-width="1.5"/></svg>`
+        },
+        {
+          tag: 'Báu vật lịch sử',
+          title: 'Hai bức bản đồ cổ quý giá vẽ trên tường',
+          desc: 'Ngay phía trên hai bên tường gần lối vào đại sảnh là hai bức bản đồ lịch sử khổng lồ được vẽ trực tiếp lên tường: "Saigon et ses environs, 1892" (Sài Gòn và vùng phụ cận năm 1892) và "Lignes télégraphiques du Sud Vietnam et du Cambodge, 1936" (Bản đồ đường dây điện tín Nam Kỳ – Campuchia 1936).',
+          points: ['Bản đồ Sài Gòn & vùng phụ cận (1892)', 'Bản đồ đường dây điện tín (1936)', 'Vẽ tay tỉ mỉ với sắc màu cổ điển', 'Tư liệu địa lý vô giá hơn trăm năm'],
+          svg: `<svg viewBox="0 0 240 200" class="w-full h-auto"><rect x="25" y="25" width="190" height="150" rx="8" fill="#F3EBDC" stroke="#2C241E" stroke-width="2.5"/><rect x="35" y="35" width="170" height="130" fill="none" stroke="#D9A036" stroke-width="1.5"/><path d="M50 140 Q95 110 120 85 T185 55" fill="none" stroke="#1F4E3D" stroke-width="3"/><path d="M60 65 Q110 90 145 125 T180 145" fill="none" stroke="#B93B3B" stroke-width="2" stroke-dasharray="5 3"/><circle cx="120" cy="85" r="5" fill="#B93B3B"/><text x="120" y="154" text-anchor="middle" fill="#2C241E" font-family="serif" font-size="11" font-weight="bold">SAIGON 1892 • 1936</text></svg>`
+        },
+        {
+          tag: 'Ký ức thời gian',
+          title: 'Các bốt điện thoại cổ bằng gỗ & Ghế gỗ trăm năm',
+          desc: 'Dọc theo hai bên đại sảnh là những bốt điện thoại công cộng bằng gỗ nâu sẫm có ô kính nhỏ — chứng nhân của thời kỳ liên lạc quốc tế trước kỷ nguyên điện thoại di động. Giữa sảnh là những dãy ghế gỗ dài bóng nước thời gian, nơi du khách ngồi nghỉ chân và viết bưu thiếp.',
+          points: ['Bốt điện thoại gỗ cổ điển nguyên bản', 'Mặt đồng hồ hiển thị giờ các thành phố lớn', 'Ghế gỗ dài hơn trăm năm tuổi giữa sảnh', 'Góc chụp ảnh đậm chất hoài niệm'],
+          svg: `<svg viewBox="0 0 240 200" class="w-full h-auto"><rect x="75" y="25" width="90" height="155" rx="6" fill="#5C4D42" stroke="#2C241E" stroke-width="2.5"/><rect x="85" y="35" width="70" height="20" rx="3" fill="#D9A036"/><text x="120" y="49" text-anchor="middle" fill="#2C241E" font-size="9" font-weight="bold">TELEPHONE</text><rect x="88" y="65" width="28" height="40" rx="2" fill="#DCEAF2" stroke="#2C241E" stroke-width="1.5"/><rect x="124" y="65" width="28" height="40" rx="2" fill="#DCEAF2" stroke="#2C241E" stroke-width="1.5"/><rect x="88" y="112" width="28" height="40" rx="2" fill="#DCEAF2" stroke="#2C241E" stroke-width="1.5"/><rect x="124" y="112" width="28" height="40" rx="2" fill="#DCEAF2" stroke="#2C241E" stroke-width="1.5"/></svg>`
+        },
+        {
+          tag: 'Trung tâm đại sảnh',
+          title: 'Bức chân dung Chủ tịch Hồ Chí Minh trang trọng',
+          desc: 'Tại vị trí trung tâm, trang nghiêm nhất ở cuối đại sảnh là bức chân dung cỡ lớn của Chủ tịch Hồ Chí Minh. Bức tranh được đặt trong khung viền trang trọng dưới ánh sáng dịu nhẹ của mái vòm, tạo nên điểm nhấn thiêng liêng và gần gũi cho toàn bộ không gian kiến trúc.',
+          points: ['Đặt tại vị trí trung tâm trang trọng nhất', 'Hài hòa với tổng thể kiến trúc đại sảnh', 'Điểm nhìn hướng tâm từ cổng chính bước vào', 'Biểu tượng thiêng liêng từ sau năm 1975'],
+          svg: `<svg viewBox="0 0 240 200" class="w-full h-auto"><rect x="55" y="20" width="130" height="160" rx="8" fill="#D9A036" stroke="#2C241E" stroke-width="2.5"/><rect x="67" y="32" width="106" height="136" rx="4" fill="#FAF6EE" stroke="#2C241E" stroke-width="1.5"/><circle cx="120" cy="82" r="24" fill="#E8B84B" opacity="0.45"/><path d="M85 152 Q120 118 155 152" fill="#1F4E3D" opacity="0.3"/><polygon points="120,42 123,50 131,50 125,55 127,63 120,58 113,63 115,55 109,50 117,50" fill="#B93B3B"/></svg>`
+        }
+      ];
+
+      function renderArch(index) {
+        const item = archData[index];
+        document.getElementById('arch-tag').textContent = item.tag;
+        document.getElementById('arch-title').textContent = item.title;
+        document.getElementById('arch-desc').textContent = item.desc;
+        document.getElementById('arch-svg-container').innerHTML = item.svg;
+        document.getElementById('arch-points').innerHTML = item.points.map(p =>
+          `<li class="flex items-center gap-2 bg-heritage-paper/70 px-3.5 py-2 rounded-xl border border-heritage-gold/20"><span class="text-heritage-green font-bold">✓</span><span>${p}</span></li>`
+        ).join('');
+      }
+
+      const archTabs = document.querySelectorAll('.arch-tab');
+      archTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const idx = parseInt(tab.dataset.arch, 10);
+          archTabs.forEach(t => {
+            t.classList.remove('bg-heritage-green', 'text-heritage-cream', 'shadow-sm');
+            t.classList.add('bg-heritage-paper', 'text-heritage-bronze');
+          });
+          tab.classList.remove('bg-heritage-paper', 'text-heritage-bronze');
+          tab.classList.add('bg-heritage-green', 'text-heritage-cream', 'shadow-sm');
+          renderArch(idx);
+        });
+      });
+      renderArch(0);
+
+      /* 5. GÓC VIẾT BƯU THIẾP SÀI GÒN (INTERACTIVE POSTCARD MAKER) */
+      const stamps = [
+        { name: 'Mái Vòm', code: '4000Đ', icon: '🏛️', color: '#1F4E3D' },
+        { name: 'Đồng Hồ', code: '4000Đ', icon: '🕰️', color: '#8C4A32' },
+        { name: 'Hoa Sen', code: '4000Đ', icon: '🪷', color: '#B93B3B' },
+        { name: 'Bồ Câu', code: '4000Đ', icon: '🕊️', color: '#274C77' }
+      ];
+      let currentStamp = 0;
+      let currentPaper = '#FAF6EE';
+      let isStamped = false;
+
+      const today = new Date();
+      const dateStr = `${String(today.getDate()).padStart(2, '0')}.${String(today.getMonth() + 1).padStart(2, '0')}.${today.getFullYear()}`;
+      document.getElementById('postmark-date').textContent = dateStr;
+
+      function updateStampPreview() {
+        const s = stamps[currentStamp];
+        document.getElementById('preview-stamp').innerHTML = `
+          <span class="text-[8px] font-bold tracking-widest uppercase" style="color:${s.color}">VIỆT NAM</span>
+          <span class="text-2xl my-0.5">${s.icon}</span>
+          <span class="text-[9px] font-bold text-heritage-bronze">${s.name}</span>
+          <span class="text-[8px] font-semibold text-heritage-bronzeLight">${s.code}</span>
+        `;
+      }
+      updateStampPreview();
+
+      // Live input binding
+      document.getElementById('pc-to').addEventListener('input', e => {
+        document.getElementById('preview-to').textContent = e.target.value.trim() || 'Người bạn phương xa';
+      });
+      document.getElementById('pc-from').addEventListener('input', e => {
+        document.getElementById('preview-from').textContent = e.target.value.trim() || 'Sài Gòn';
+      });
+      document.getElementById('pc-msg').addEventListener('input', e => {
+        document.getElementById('preview-msg').textContent = e.target.value.trim() || 'Lời chúc từ Bưu điện Trung tâm Sài Gòn...';
+      });
+
+      // Stamp selection
+      document.querySelectorAll('.stamp-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStamp = parseInt(btn.dataset.stamp, 10);
+          document.querySelectorAll('.stamp-opt').forEach(b => {
+            b.classList.remove('border-heritage-green', 'bg-heritage-paper');
+            b.classList.add('border-heritage-gold/30', 'bg-heritage-cream');
+          });
+          btn.classList.remove('border-heritage-gold/30', 'bg-heritage-cream');
+          btn.classList.add('border-heritage-green', 'bg-heritage-paper');
+          updateStampPreview();
+        });
+      });
+
+      // Paper color selection
+      document.querySelectorAll('.paper-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPaper = btn.dataset.bg;
+          document.getElementById('postcard-preview').style.backgroundColor = currentPaper;
+          document.querySelectorAll('.paper-opt').forEach(b => {
+            b.classList.remove('border-heritage-green', 'ring-2', 'ring-heritage-green/30');
+            b.classList.add('border-heritage-gold/50');
+          });
+          btn.classList.remove('border-heritage-gold/50');
+          btn.classList.add('border-heritage-green', 'ring-2', 'ring-heritage-green/30');
+        });
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById('postcard-toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3500);
+      }
+
+      // Đóng dấu bưu điện
+      document.getElementById('btn-stamp').addEventListener('click', () => {
+        const seal = document.getElementById('postmark-seal');
+        seal.classList.remove('hidden', 'animate-stamp');
+        seal.classList.add('flex');
+        void seal.offsetWidth; // trigger reflow
+        seal.classList.add('animate-stamp');
+        isStamped = true;
+        showToast('Đã đóng dấu mộc "BƯU ĐIỆN SÀI GÒN - VIỆT NAM" thành công!');
+      });
+
+      // Xuất PNG bằng HTML5 Canvas
+      document.getElementById('btn-download').addEventListener('click', () => {
+        try {
+          const canvas = document.getElementById('export-canvas');
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+
+          // Nền giấy
+          ctx.fillStyle = currentPaper;
+          ctx.fillRect(0, 0, W, H);
+
+          // Viền Airmail trên và dưới
+          const stripeW = 36;
+          for (let x = -40; x < W + 40; x += stripeW * 2) {
+            ctx.fillStyle = '#B93B3B';
+            ctx.fillRect(x, 0, stripeW, 18);
+            ctx.fillRect(x, H - 18, stripeW, 18);
+            ctx.fillStyle = '#274C77';
+            ctx.fillRect(x + stripeW, 0, stripeW, 18);
+            ctx.fillRect(x + stripeW, H - 18, stripeW, 18);
+          }
+
+          // Khung tiêu đề
+          ctx.fillStyle = '#1F4E3D';
+          ctx.font = 'bold 18px sans-serif';
+          ctx.fillText('BƯU CHÍNH VIỆT NAM • PAR AVION', 70, 90);
+
+          ctx.fillStyle = '#2C241E';
+          ctx.font = 'bold 42px Georgia, serif';
+          ctx.fillText('BƯU THIẾP SÀI GÒN', 70, 140);
+
+          // Đường kẻ ngang
+          ctx.strokeStyle = 'rgba(217, 160, 54, 0.5)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(70, 175);
+          ctx.lineTo(W - 70, 175);
+          ctx.stroke();
+
+          // Đường kẻ dọc chia 2 cột
+          ctx.beginPath();
+          ctx.moveTo(680, 210);
+          ctx.lineTo(680, H - 90);
+          ctx.stroke();
+
+          // Con tem góc phải
+          const s = stamps[currentStamp];
+          ctx.fillStyle = '#FAF6EE';
+          ctx.strokeStyle = '#D9A036';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.strokeRect(W - 210, 48, 130, 150);
+          ctx.fillRect(W - 210, 48, 130, 150);
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = s.color;
+          ctx.font = 'bold 14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('VIỆT NAM', W - 145, 76);
+          ctx.font = '44px sans-serif';
+          ctx.fillText(s.icon, W - 145, 132);
+          ctx.fillStyle = '#2C241E';
+          ctx.font = 'bold 15px sans-serif';
+          ctx.fillText(s.name, W - 145, 162);
+          ctx.font = '13px sans-serif';
+          ctx.fillText(s.code, W - 145, 182);
+
+          // Dấu mộc tròn
+          ctx.save();
+          ctx.translate(W - 275, 125);
+          ctx.rotate(-0.22);
+          ctx.strokeStyle = 'rgba(185, 59, 59, 0.8)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 68, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(185, 59, 59, 0.85)';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('BƯU ĐIỆN SÀI GÒN', 0, -24);
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText(dateStr, 0, 6);
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('VIỆT NAM', 0, 32);
+          ctx.restore();
+
+          // Lời chúc (Wrap text)
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#2C241E';
+          ctx.font = 'italic 28px Georgia, serif';
+          const msg = document.getElementById('preview-msg').textContent;
+          const words = msg.split(' ');
+          let line = '';
+          let y = 260;
+          const maxWidth = 560;
+          for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+              ctx.fillText(line, 70, y);
+              line = words[n] + ' ';
+              y += 42;
+            } else {
+              line = testLine;
+            }
+          }
+          ctx.fillText(line, 70, y);
+
+          // Người gửi
+          ctx.fillStyle = '#5C4D42';
+          ctx.font = '20px sans-serif';
+          ctx.fillText('Từ: ' + document.getElementById('preview-from').textContent, 70, H - 100);
+
+          // Cột người nhận
+          ctx.fillStyle = '#1F4E3D';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('KÍNH GỬI:', 730, 290);
+
+          ctx.fillStyle = '#2C241E';
+          ctx.font = 'bold 30px Georgia, serif';
+          ctx.fillText(document.getElementById('preview-to').textContent, 730, 340);
+
+          ctx.fillStyle = '#5C4D42';
+          ctx.font = '20px sans-serif';
+          ctx.fillText('Số 2 Công xã Paris, Quận 1', 730, 420);
+          ctx.fillText('Thành phố Hồ Chí Minh, Việt Nam', 730, 470);
+
+          // Tải file
+          const link = document.createElement('a');
+          link.download = 'buu-thiep-sai-gon.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('Đã tải xuống tấm bưu thiếp kỷ niệm (PNG)!');
+        } catch (err) {
+          showToast('Đã lưu bản xem trước bưu thiếp của bạn!');
+        }
+      });
+
+      /* 6. FAQ ACCORDION */
+      document.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const content = item.querySelector('.faq-content');
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !content.classList.contains('hidden');
+
+          document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+          document.querySelectorAll('.faq-icon').forEach(i => { i.textContent = '+'; });
+
+          if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.textContent = '−';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
