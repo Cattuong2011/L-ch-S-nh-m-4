@@ -24,9 +24,9 @@ export function HeroSlide({ onNextSlide }: HeroSlideProps) {
       id="trang-chu"
       ref={containerRef}
       aria-label="Trang chủ — Bưu điện Thành phố Hồ Chí Minh"
-      className="relative flex min-h-screen flex-col justify-between bg-[#1D150E] pt-[61px] text-[#F5EFE6]"
+      className="relative flex min-h-screen flex-col justify-between bg-[#110D0A] pt-[61px] text-[#F4EDE1]"
     >
-      {/* Full-bleed photographic canvas with measured scrim */}
+      {/* Full-bleed photographic canvas with measured luxury dark scrim */}
       <div className="relative flex flex-1 items-end overflow-hidden">
         <motion.div
           style={prefersReduced ? undefined : { y: imageY, scale: imageScale }}
@@ -34,22 +34,22 @@ export function HeroSlide({ onNextSlide }: HeroSlideProps) {
         >
           <img
             src={HERITAGE_IMAGES.heroFacade}
-            alt="Mặt tiền kiến trúc vàng đất trầm của Bưu điện Thành phố Hồ Chí Minh trong nắng sớm"
+            alt="Ảnh thực tế mặt tiền Bưu điện Thành phố Hồ Chí Minh với tường vàng đất trầm và cửa chớp xanh rêu cổ điển"
             referrerPolicy="no-referrer"
             loading="eager"
             className="h-full w-full object-cover object-center"
           />
         </motion.div>
 
-        {/* Measured contrast scrim (>= 4.5:1 text contrast) */}
+        {/* Measured dark obsidian scrim (>= 4.5:1 contrast) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#19120C] via-[#19120C]/62 to-[#19120C]/25"
+          className="absolute inset-0 bg-gradient-to-t from-[#110D0A] via-[#110D0A]/68 to-[#110D0A]/28"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-14 pt-28 md:px-10 md:pb-20">
           <div className="max-w-3xl">
-            <div className="mb-4 flex flex-wrap items-center gap-2.5 text-xs tracking-widest uppercase text-[#E2C99E]">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 text-xs tracking-widest uppercase text-[#D6AC61]">
               <span className="font-mono tabular-nums">01 / 06</span>
               <span aria-hidden="true">·</span>
               <span>Di sản kiến trúc đô thị</span>
@@ -61,7 +61,7 @@ export function HeroSlide({ onNextSlide }: HeroSlideProps) {
               Bưu điện Thành phố Hồ Chí Minh
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E7DDD0] md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#DDD2C2] md:text-lg">
               Dấu ấn kiến trúc Tân cổ điển phương Tây hòa quyện cùng sắc vàng nâu trầm đặc trưng giữa trung tâm Sài Gòn — nơi lưu giữ nhịp cầu thông tin và ký ức đô thị suốt hơn một thế kỷ.
             </p>
 
@@ -69,13 +69,13 @@ export function HeroSlide({ onNextSlide }: HeroSlideProps) {
               <button
                 type="button"
                 onClick={onNextSlide}
-                className="inline-flex items-center gap-2.5 bg-[#B3833E] px-6 py-3 text-sm font-medium text-[#18110B] transition-colors duration-200 hover:bg-[#C99A55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2C99E] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 bg-[#C99846] px-6 py-3 text-sm font-semibold text-[#130E0A] transition-colors duration-200 hover:bg-[#DDB368] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3BE7B] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Khám phá hành trình di sản</span>
                 <ArrowDown className="h-4 w-4" strokeWidth={1.75} />
               </button>
 
-              <span className="text-xs tracking-wider uppercase text-[#D2C3AE]">
+              <span className="text-xs tracking-wider uppercase text-[#B5A693]">
                 Cuộn mượt để theo dõi 6 chương
               </span>
             </div>
@@ -83,15 +83,15 @@ export function HeroSlide({ onNextSlide }: HeroSlideProps) {
         </div>
       </div>
 
-      {/* 4-Column Institutional Accession Strip below the hero image frame */}
-      <div className="relative z-10 border-t border-[#E2C99E]/18 bg-[#19120C]">
-        <dl className="mx-auto grid max-w-[1280px] grid-cols-1 divide-y divide-[#E2C99E]/15 px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4 md:px-10">
+      {/* 4-Column Institutional Accession Strip */}
+      <div className="relative z-10 border-t border-[#C99846]/20 bg-[#140F0B]">
+        <dl className="mx-auto grid max-w-[1280px] grid-cols-1 divide-y divide-[#C99846]/15 px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4 md:px-10">
           {ACCESSION_FACTS.map((fact) => (
             <div key={fact.label} className="py-4 sm:px-6 sm:first:pl-0 sm:last:pr-0">
-              <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B89B74]">
+              <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B59766]">
                 {fact.label}
               </dt>
-              <dd className="mt-1 font-serif text-base font-medium text-[#F5EFE6] tabular-nums">
+              <dd className="mt-1 font-serif text-base font-medium text-[#F4EDE1] tabular-nums">
                 {fact.value}
               </dd>
             </div>

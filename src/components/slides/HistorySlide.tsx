@@ -16,23 +16,23 @@ export function HistorySlide({ onNextSlide }: HistorySlideProps) {
     <section
       id="lich-su"
       aria-label="Lịch sử hình thành — Biên niên sử 1860 đến nay"
-      className="flex min-h-screen items-center border-t border-[#3E2E22]/12 bg-[#ECE3D5] py-24 md:py-28"
+      className="flex min-h-screen items-center border-t border-[#C99846]/16 bg-[#1C150F] py-24 text-[#F4EDE1] md:py-28"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
         <MotionReveal>
-          <div className="flex flex-col justify-between gap-4 border-b border-[#3E2E22]/15 pb-7 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#C99846]/18 pb-7 md:flex-row md:items-end">
             <div>
-              <div className="flex items-center gap-2.5 text-xs tracking-widest uppercase text-[#8C612B]">
+              <div className="flex items-center gap-2.5 text-xs tracking-widest uppercase text-[#D6AC61]">
                 <span className="font-mono tabular-nums">03 / 06</span>
                 <span aria-hidden="true">·</span>
                 <span>Lịch sử hình thành</span>
               </div>
-              <h2 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.12] text-[#1F1711] [text-wrap:balance]">
+              <h2 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.12] text-[#FAF6EE] [text-wrap:balance]">
                 Từ Sở Điện tín Gia Định đến biểu tượng thế kỷ XIX
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-[#5C4B3B]">
+            <p className="max-w-md text-sm leading-relaxed text-[#B9AA95]">
               Chọn từng cột mốc niên đại bên dưới để theo dõi quá trình hình thành, tái thiết và gắn bó của công trình với lịch sử Sài Gòn.
             </p>
           </div>
@@ -57,15 +57,15 @@ export function HistorySlide({ onNextSlide }: HistorySlideProps) {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => setSelectedIndex(idx)}
-                      className={`border px-3.5 py-3 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B2F] ${
+                      className={`border px-3.5 py-3 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C99846] ${
                         isActive
-                          ? 'border-[#7C511F] bg-[#2B2016] text-[#F5EFE6]'
-                          : 'border-[#3E2E22]/18 bg-[#F5EFE6]/75 text-[#3B2D22] hover:border-[#8C612B] hover:bg-[#F5EFE6]'
+                          ? 'border-[#C99846] bg-[#C99846] text-[#130E0A]'
+                          : 'border-[#C99846]/20 bg-[#140F0B]/80 text-[#D3C7B5] hover:border-[#C99846]/55 hover:bg-[#251C14]'
                       }`}
                     >
                       <span
-                        className={`block font-mono text-xs font-medium tabular-nums ${
-                          isActive ? 'text-[#DFB675]' : 'text-[#8C612B]'
+                        className={`block font-mono text-xs font-semibold tabular-nums ${
+                          isActive ? 'text-[#130E0A]' : 'text-[#D6AC61]'
                         }`}
                       >
                         {item.year}
@@ -81,9 +81,9 @@ export function HistorySlide({ onNextSlide }: HistorySlideProps) {
               {/* Active Milestone Detail Surface */}
               <div
                 role="tabpanel"
-                className="mt-6 border border-[#3E2E22]/15 bg-[#F5EFE6] p-7 md:p-9"
+                className="mt-6 border border-[#C99846]/20 bg-[#140F0B] p-7 md:p-9"
               >
-                <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-wider uppercase text-[#8C612B]">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-wider uppercase text-[#D6AC61]">
                   <span className="font-mono font-medium tabular-nums">
                     Niên đại {activeMilestone.year}
                   </span>
@@ -91,29 +91,29 @@ export function HistorySlide({ onNextSlide }: HistorySlideProps) {
                   <span>{activeMilestone.era}</span>
                 </div>
 
-                <h3 className="mt-3 font-serif text-2xl font-medium leading-snug text-[#1F1711] md:text-3xl [text-wrap:balance]">
+                <h3 className="mt-3 font-serif text-2xl font-medium leading-snug text-[#FAF6EE] md:text-3xl [text-wrap:balance]">
                   {activeMilestone.title}
                 </h3>
 
-                <p className="mt-4 text-[15.5px] leading-[1.75] text-[#2F231A]">
+                <p className="mt-4 text-[15.5px] leading-[1.78] tracking-[0.01em] text-[#DDD1C0]">
                   {activeMilestone.summary}
                 </p>
 
-                <p className="mt-4 border-t border-[#3E2E22]/12 pt-4 text-sm leading-relaxed text-[#5C4B3B]">
+                <p className="mt-4 border-t border-[#C99846]/15 pt-4 text-sm leading-relaxed text-[#B5A693]">
                   {activeMilestone.detail}
                 </p>
               </div>
             </MotionReveal>
 
             <MotionReveal delay={0.14}>
-              <div className="mt-6 flex items-center justify-between border-t border-[#3E2E22]/12 pt-5">
-                <span className="text-xs text-[#6E5B49] font-mono tabular-nums">
+              <div className="mt-6 flex items-center justify-between border-t border-[#C99846]/15 pt-5">
+                <span className="text-xs text-[#A89A86] font-mono tabular-nums">
                   Mốc {String(selectedIndex + 1).padStart(2, '0')} / {String(TIMELINE_MILESTONES.length).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={onNextSlide}
-                  className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#7C511F] transition-colors hover:text-[#1F1711] cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#D6AC61] transition-colors hover:text-[#FAF6EE] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Khám phá kiến trúc</span>
                   <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -127,7 +127,7 @@ export function HistorySlide({ onNextSlide }: HistorySlideProps) {
             <MotionReveal delay={0.12}>
               <HeritageImage
                 src={HERITAGE_IMAGES.historyCorridor}
-                alt="Hành lang vòm cổ với dãy buồng điện thoại gỗ tếch nâu sẫm đánh số bằng đồng thau"
+                alt="Ảnh thực tế dãy buồng điện thoại gỗ tếch nâu sẫm đánh số đồng thau dọc hành lang Bưu điện Thành phố Hồ Chí Minh"
                 figureCode="Tư liệu 03"
                 caption="Dãy buồng điện thoại gỗ tếch nguyên bản dọc hành lang đại sảnh — chứng tích của kỷ nguyên liên lạc đường dài thế kỷ XX."
                 aspectClass="aspect-[4/3]"

@@ -87,7 +87,7 @@ export default function App() {
   }, [activeSlideIndex, navigateToSlide]);
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-[#1F1711]">
+    <div className="min-h-screen bg-[#110D0A] text-[#F4EDE1]">
       <TopBar activeSlideIndex={activeSlideIndex} onNavigateSlide={navigateToSlide} />
       <SlideRail activeSlideIndex={activeSlideIndex} onNavigateSlide={navigateToSlide} />
 

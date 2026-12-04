@@ -32,12 +32,12 @@ export interface ConservationPillar {
 }
 
 export const HERITAGE_IMAGES = {
-  heroFacade: '/src/assets/images/hero_post_office_facade_1796404219250.jpg',
-  introHall: '/src/assets/images/intro_central_hall_1796404219681.jpg',
-  historyCorridor: '/src/assets/images/history_archival_corridor_1796404220528.jpg',
-  architectureVault: '/src/assets/images/architecture_vaulted_ceiling_1796404221585.jpg',
-  conservationDetail: '/src/assets/images/conservation_facade_detail_1796404221458.jpg',
-  closingTwilight: '/src/assets/images/closing_twilight_silhouette_1796404222036.jpg',
+  heroFacade: '/src/assets/images/saigon_post_office_exterior_real_1796406718375.jpg',
+  introHall: '/src/assets/images/saigon_post_office_hall_real_1796406717937.jpg',
+  historyCorridor: '/src/assets/images/saigon_post_office_booths_real_1796406719057.jpg',
+  architectureVault: '/src/assets/images/saigon_post_office_vault_real_1796406721126.jpg',
+  conservationDetail: '/src/assets/images/saigon_post_office_facade_craft_real_1796406721946.jpg',
+  closingTwilight: '/src/assets/images/saigon_post_office_night_real_1796406721146.jpg',
 } as const;
 
 export const SLIDES: SlideMeta[] = [
@@ -130,7 +130,7 @@ export const ARCHITECTURE_ELEMENTS: ArchitectureElement[] = [
     id: 'mat-tien',
     code: 'KT.01',
     name: 'Mặt tiền Tân cổ điển & Đồng hồ trung tâm',
-    material: 'Vữa vôi sơn màu vàng đất nung, gỗ tếch sẫm, phù điêu đắp nổi',
+    material: 'Vữa vôi màu vàng đất trầm, cửa chớp gỗ xanh rêu đậm, phù điêu đắp nổi',
     dimensions: 'Chiều dài mặt đứng ~82 m · Trục đối xứng 3 nhịp',
     description:
       'Hệ cửa vòm liên hoàn kết hợp cùng trán tường tam giác cổ điển nâng đỡ chiếc đồng hồ tròn truyền thống từ thế kỷ XIX. Dưới mái hiên, từng ô phù điêu khắc tên các nhà phát minh ngành điện tín và viễn thông thế giới.',

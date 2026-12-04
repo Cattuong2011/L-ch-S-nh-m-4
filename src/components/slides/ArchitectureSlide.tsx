@@ -16,13 +16,13 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
     <section
       id="kien-truc"
       aria-label="Kiến trúc — Giao thoa Tân cổ điển và kết cấu thép"
-      className="flex min-h-screen items-center border-t border-[#E2C99E]/15 bg-[#211912] py-24 text-[#F5EFE6] md:py-28"
+      className="flex min-h-screen items-center border-t border-[#C99846]/16 bg-[#110D0A] py-24 text-[#F4EDE1] md:py-28"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
         <MotionReveal>
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E2C99E]/16 pb-7 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#C99846]/18 pb-7 md:flex-row md:items-end">
             <div>
-              <div className="flex items-center gap-2.5 text-xs tracking-widest uppercase text-[#D4A762]">
+              <div className="flex items-center gap-2.5 text-xs tracking-widest uppercase text-[#D6AC61]">
                 <span className="font-mono tabular-nums">04 / 06</span>
                 <span aria-hidden="true">·</span>
                 <span>Kiến trúc</span>
@@ -32,7 +32,7 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-[#D2C3AE]">
+            <p className="max-w-md text-sm leading-relaxed text-[#B9AA95]">
               Từ mặt đứng đối xứng chuẩn mực đến hệ khung vòm thép lấy sáng của xưởng Gustave Eiffel, mỗi chi tiết đều tính toán cho sự thông thoáng và trường tồn.
             </p>
           </div>
@@ -41,17 +41,17 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
         {/* Dominant 16:9 Architectural Vaulted Ceiling Photograph */}
         <MotionReveal delay={0.08}>
           <figure className="mt-8">
-            <div className="relative overflow-hidden border border-[#E2C99E]/18 bg-[#18110C] aspect-[16/9] max-h-[480px] w-full">
+            <div className="relative overflow-hidden border border-[#C99846]/22 bg-[#0B0806] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] aspect-[16/9] max-h-[480px] w-full">
               <img
                 src={HERITAGE_IMAGES.architectureVault}
-                alt="Góc nhìn ngước lên mái vòm thép uốn cong kiểu Eiffel và bản đồ cổ năm 1892 bên trong Bưu điện Thành phố Hồ Chí Minh"
+                alt="Ảnh thực tế góc nhìn ngước lên mái vòm thép tán đinh kiểu Eiffel và bức bản đồ cổ 1892 bên trong Bưu điện TP.HCM"
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <figcaption className="mt-2.5 flex items-baseline gap-2.5 text-xs text-[#C7B69F]">
-              <span className="font-mono text-[11px] tracking-wider text-[#D4A762] tabular-nums shrink-0">
+            <figcaption className="mt-3 flex items-baseline gap-2.5 text-xs text-[#A89A86]">
+              <span className="font-mono text-[11px] tracking-wider text-[#D6AC61] tabular-nums shrink-0">
                 Tư liệu 04
               </span>
               <span className="italic">
@@ -68,7 +68,7 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
             <div
               role="tablist"
               aria-label="Các hạng mục kiến trúc tiêu biểu"
-              className="flex flex-col divide-y divide-[#E2C99E]/14 border-y border-[#E2C99E]/14 lg:col-span-5"
+              className="flex flex-col divide-y divide-[#C99846]/15 border-y border-[#C99846]/15 lg:col-span-5"
             >
               {ARCHITECTURE_ELEMENTS.map((item) => {
                 const isSelected = item.id === activeElement.id;
@@ -79,16 +79,16 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
                     type="button"
                     aria-selected={isSelected}
                     onClick={() => setSelectedId(item.id)}
-                    className={`flex items-baseline justify-between gap-4 px-4 py-4 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4A762] ${
+                    className={`flex items-baseline justify-between gap-4 px-4 py-4 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C99846] ${
                       isSelected
-                        ? 'bg-[#2E2319] text-[#FAF6EE]'
-                        : 'bg-transparent text-[#C7B69F] hover:bg-[#2A1F16]/60 hover:text-[#F5EFE6]'
+                        ? 'bg-[#221912] text-[#FAF6EE]'
+                        : 'bg-transparent text-[#B5A693] hover:bg-[#19130E] hover:text-[#F4EDE1]'
                     }`}
                   >
                     <div className="flex items-baseline gap-3 min-w-0">
                       <span
                         className={`font-mono text-xs tabular-nums shrink-0 ${
-                          isSelected ? 'text-[#D4A762]' : 'text-[#9C8870]'
+                          isSelected ? 'text-[#D6AC61]' : 'text-[#8E7F6D]'
                         }`}
                       >
                         {item.code}
@@ -105,10 +105,10 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
             {/* Right: Selected Architectural Detail Card */}
             <div
               role="tabpanel"
-              className="flex flex-col justify-between border border-[#E2C99E]/16 bg-[#2A1F16] p-7 md:p-8 lg:col-span-7"
+              className="flex flex-col justify-between border border-[#C99846]/20 bg-[#19130E] p-7 md:p-8 lg:col-span-7"
             >
               <div>
-                <div className="flex items-center gap-2.5 text-xs tracking-wider uppercase text-[#D4A762]">
+                <div className="flex items-center gap-2.5 text-xs tracking-wider uppercase text-[#D6AC61]">
                   <span className="font-mono tabular-nums">{activeElement.code}</span>
                   <span aria-hidden="true">·</span>
                   <span>Hồ sơ cấu kiện kiến trúc</span>
@@ -118,36 +118,36 @@ export function ArchitectureSlide({ onNextSlide }: ArchitectureSlideProps) {
                   {activeElement.name}
                 </h3>
 
-                <p className="mt-4 text-[15px] leading-[1.75] text-[#E5DACB]">
+                <p className="mt-4 text-[15px] leading-[1.78] tracking-[0.01em] text-[#DDD1C0]">
                   {activeElement.description}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#E2C99E]/14 pt-5 sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#C99846]/15 pt-5 sm:grid-cols-2">
                   <div>
-                    <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B89B74]">
+                    <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B59766]">
                       Vật liệu chủ đạo
                     </dt>
-                    <dd className="mt-1 text-sm text-[#F5EFE6]">{activeElement.material}</dd>
+                    <dd className="mt-1 text-sm text-[#F4EDE1]">{activeElement.material}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B89B74]">
+                    <dt className="text-[11px] font-medium tracking-widest uppercase text-[#B59766]">
                       Quy mô &amp; Thông số
                     </dt>
-                    <dd className="mt-1 text-sm text-[#F5EFE6] tabular-nums">
+                    <dd className="mt-1 text-sm text-[#F4EDE1] tabular-nums">
                       {activeElement.dimensions}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#E2C99E]/14 pt-4 sm:flex-row sm:items-center">
-                <p className="text-xs italic leading-relaxed text-[#C7B69F]">
+              <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#C99846]/15 pt-4 sm:flex-row sm:items-center">
+                <p className="text-xs italic leading-relaxed text-[#A89A86]">
                   {activeElement.curatorNote}
                 </p>
                 <button
                   type="button"
                   onClick={onNextSlide}
-                  className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#D4A762] transition-colors hover:text-[#FAF6EE] cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#D6AC61] transition-colors hover:text-[#FAF6EE] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Chương 05</span>
                   <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.75} />

@@ -10,8 +10,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #f5efe6;
-    color: #1f1711;
+    background-color: #110d0a;
+    color: #f4ede1;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -33,22 +33,22 @@
   float: left;
   margin-right: 0.65rem;
   margin-top: 0.25rem;
-  color: #7c511f;
+  color: #d6ac61;
 }
 
-/* Custom thin heritage scrollbar */
+/* Custom thin dark luxury scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ebe2d3;
+  background: #140f0b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #9a6b2f;
+  background: #8f682b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #784f1d;
+  background: #c99846;
 }
