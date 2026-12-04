@@ -1,0 +1,6 @@
+{
+  "name": "Bưu điện Thành phố Hồ Chí Minh — Di sản Kiến trúc",
+  "description": "Triển lãm số giới thiệu di sản Bưu điện Trung tâm Sài Gòn qua 6 chương từ lịch sử hình thành, kiến trúc đến công tác bảo tồn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
